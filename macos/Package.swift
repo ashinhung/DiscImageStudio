@@ -47,9 +47,6 @@ let package = Package(
                 "DiscCanvasKit",
             ],
             path: "Sources/DiscImageStudioApp",
-            resources: [
-                .process("Resources"),
-            ],
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("UserNotifications"),

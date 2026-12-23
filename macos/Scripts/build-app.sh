@@ -50,7 +50,7 @@ mkdir -p "${APP_BUNDLE}/Contents/MacOS"
 mkdir -p "${APP_BUNDLE}/Contents/Resources/Bridge"
 
 cp "${SWIFT_BIN}" "${APP_BUNDLE}/Contents/MacOS/DiscImageStudio"
-cp "${MACOS_DIR}/Sources/DiscImageStudioApp/Resources/Info.plist" "${APP_BUNDLE}/Contents/Info.plist"
+cp "${MACOS_DIR}/Packaging/Info.plist" "${APP_BUNDLE}/Contents/Info.plist"
 cp "${BRIDGE_PUBLISH_DIR}/disc-image-studio-bridge" "${APP_BUNDLE}/Contents/Resources/Bridge/disc-image-studio-bridge"
 chmod +x "${APP_BUNDLE}/Contents/MacOS/DiscImageStudio" "${APP_BUNDLE}/Contents/Resources/Bridge/disc-image-studio-bridge"
 
