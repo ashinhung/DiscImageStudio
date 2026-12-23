@@ -1,0 +1,47 @@
+name: macOS Native GUI
+
+on:
+  push:
+    paths:
+      - 'macos/**'
+      - 'src/DiscImageStudio.MacBridge/**'
+      - 'tests/test_mac_bridge.py'
+      - '.github/workflows/macos-gui.yml'
+  pull_request:
+    paths:
+      - 'macos/**'
+      - 'src/DiscImageStudio.MacBridge/**'
+      - 'tests/test_mac_bridge.py'
+      - '.github/workflows/macos-gui.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-test-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build and test C# MacBridge
+        run: |
+          dotnet build src/DiscImageStudio.MacBridge/DiscImageStudio.MacBridge.csproj -c Release --nologo
+          python3 tests/test_mac_bridge.py
+
+      - name: Build and test SwiftPM modules
+        run: |
+          swift test --package-path macos
+
+      - name: Assemble macOS .app and DMG (arm64)
+        run: |
+          chmod +x macos/Scripts/build-app.sh
+          ./macos/Scripts/build-app.sh --rid osx-arm64 --dmg
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiscImageStudio-macOS-arm64
+          path: macos/dist/DiscImageStudio-osx-arm64.dmg
